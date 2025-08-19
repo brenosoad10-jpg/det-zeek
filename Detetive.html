@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Mystery Detective - Digital</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #2a2a2a;
+    color: #f5f5dc;
+    line-height: 1.5;
+  }
+
+  header, footer {
+    background-color: #111;
+    color: #f5f5dc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 30px;
+    position: relative;
+  }
+
+  header img, footer img {
+    height: 80px; 
+    width: auto;
+    position: absolute;
+  }
+
+  header img { left: 30px; }
+  footer img { right: 30px; }
+
+  h1, h2, h3 { text-align: center; }
+  h1 { font-size: 2rem; }
+  h2 { margin: 20px 0 10px 0; font-size: 1.8rem; }
+  h3 { margin-bottom: 10px; }
+
+  section {
+    background-color: rgba(59,59,59,0.95);
+    padding: 25px;
+    margin: 20px auto;
+    border-radius: 10px;
+    max-width: 1200px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.7);
+  }
+
+  p { margin-bottom: 15px; }
+
+  .checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+  }
+
+  input[type="checkbox"] { margin-right: 8px; transform: scale(1.2); }
+
+  input[type="text"], textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #555;
+    background-color: #1f1f1f;
+    color: #f5f5dc;
+    font-size: 1rem;
+  }
+
+  textarea { resize: vertical; height: 150px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+  }
+
+  th, td {
+    border: 1px solid #555;
+    padding: 8px;
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  th { background-color: #555; }
+
+  button {
+    display: block;
+    margin: 20px auto;
+    padding: 12px 25px;
+    background-color: #c0392b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1rem;
+  }
+
+  button:hover { background-color: #e74c3c; }
+
+  @media (max-width: 900px) {
+    .checkbox-grid { grid-template-columns: 1fr; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+
+  .accusation-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .accusation-group label {
+    display: flex;
+    flex-direction: column;
+    font-size: 1rem;
+  }
+
+  /* Estilo das Fichas Técnicas */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .card {
+    background-color: #1f1f1f;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #444;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  }
+
+  .card h4 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    color: #e74c3c;
+    text-align: center;
+  }
+
+  .card ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .card ul li {
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="https://imgur.com/lyEB7H2.png" alt="Logo">
+  <h1>Mystery Detective</h1>
+</header>
+
+<h2>Registro do Detetive</h2>
+
+<section>
+<h3>Objetivo do Jogo</h3>
+<p>Descobrir quem cometeu o crime, onde aconteceu e qual objeto/arma foi usado, fazendo perguntas em inglês e anotando pistas.</p>
+</section>
+
+<section>
+    <h3>📑 Fichas Técnicas dos Suspeitos</h3>
+    <div class="cards-grid">
+      <div class="card">
+        <h4>Teacher</h4>
+        <ul>
+          <li>Height: 1.87 m (tall)</li>
+          <li>Eye color: Green</li>
+          <li>Clothing: Blue shirt and black pants</li>
+          <li>Workplace: School</li>
+        </ul>
+      </div>
+    
+      <div class="card">
+        <h4>Student</h4>
+        <ul>
+          <li>Height: 1.60 m (short)</li>
+          <li>Eye color: Green</li>
+          <li>Clothing: Blue shirt and dark jeans</li>
+          <li>Workplace: Library</li>
+        </ul>
+      </div>
+    
+      <div class="card">
+        <h4>Chef</h4>
+        <ul>
+          <li>Height: 1.72 m (short/average)</li>
+          <li>Eye color: Brown</li>
+          <li>Clothing: White coat and black pants</li>
+          <li>Workplace: Kitchen</li>
+        </ul>
+      </div>
+    
+      <div class="card">
+        <h4>Musician</h4>
+        <ul>
+          <li>Height: 1.88 m (tall)</li>
+          <li>Eye color: Green</li>
+          <li>Clothing: Blue shirt and jeans</li>
+          <li>Workplace: Theater</li>
+        </ul>
+      </div>
+    
+      <div class="card">
+        <h4>Doctor</h4>
+        <ul>
+          <li>Height: 1.65 m (short)</li>
+          <li>Eye color: Brown</li>
+          <li>Clothing: White coat and black pants</li>
+          <li>Workplace: Hospital</li>
+        </ul>
+      </div>
+    
+      <div class="card">
+        <h4>Athlete</h4>
+        <ul>
+          <li>Height: 1.90 m (tall)</li>
+          <li>Eye color: Blue</li>
+          <li>Clothing: Blue t-shirt and black shorts</li>
+          <li>Workplace: Park</li>
+        </ul>
+      </div>
+    
+      <div class="card">
+        <h4>Artist</h4>
+        <ul>
+          <li>Height: 1.70 m (average)</li>
+          <li>Eye color: Blue</li>
+          <li>Clothing: White t-shirt with paint stains and jeans</li>
+          <li>Workplace: Cinema</li>
+        </ul>
+      </div>
+    </div>
+    </section>
+    <!-- Fim das fichas -->
+
+<section>
+<h3>1️⃣ Suspeitos</h3>
+<form class="checkbox-grid">
+  <label><input type="checkbox"> Teacher (Professor)</label>
+  <label><input type="checkbox"> Student (Estudante)</label>
+  <label><input type="checkbox"> Chef (Cozinheiro)</label>
+  <label><input type="checkbox"> Musician (Músico)</label>
+  <label><input type="checkbox"> Doctor (Médico)</label>
+  <label><input type="checkbox"> Athlete (Atleta)</label>
+  <label><input type="checkbox"> Artist (Artista)</label>
+</form>
+</section>
+
+<!-- 🔎 NOVA SEÇÃO: Fichas Técnicas -->
+
+<section>
+<h3>2️⃣ Locais</h3>
+<form class="checkbox-grid">
+  <label><input type="checkbox"> Library (Biblioteca)</label>
+  <label><input type="checkbox"> Kitchen (Cozinha)</label>
+  <label><input type="checkbox"> Park (Parque)</label>
+  <label><input type="checkbox"> Cinema</label>
+  <label><input type="checkbox"> School (Escola)</label>
+  <label><input type="checkbox"> Hospital (Hospital)</label>
+  <label><input type="checkbox"> Theater (Teatro)</label>
+</form>
+</section>
+
+<section>
+<h3>3️⃣ Objetos/Armas</h3>
+<form class="checkbox-grid">
+  <label><input type="checkbox"> Knife (Faca)</label>
+  <label><input type="checkbox"> Bottle (Garrafa)</label>
+  <label><input type="checkbox"> Pen (Caneta)</label>
+  <label><input type="checkbox"> Poison (Veneno)</label>
+  <label><input type="checkbox"> Cup (Copo)</label>
+  <label><input type="checkbox"> Stick (Bastão)</label>
+  <label><input type="checkbox"> Crowbar (Pé de cabra)</label>
+  <label><input type="checkbox"> Hammer (Martelo)</label>
+  <label><input type="checkbox"> Rope (Corda)</label>
+</form>
+</section>
+
+<section>
+<h3>4️⃣ Registro de Perguntas e Respostas</h3>
+<table>
+<tr><th>Pergunta</th><th>Resposta (Yes/No)</th><th>Observações/Pistas</th></tr>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+<tr><td><input type="text"></td><td><input type="text"></td><td><input type="text"></td></tr>
+</table>
+</section>
+
+<section>
+<h3>5️⃣ Acusação Final</h3>
+<div class="accusation-group">
+  <label>Suspeito:<input type="text"></label>
+  <label>Local:<input type="text"></label>
+  <label>Objeto/Arma:<input type="text"></label>
+</div>
+</section>
+
+<section>
+<h3>6️⃣ Anotações Livres</h3>
+<textarea placeholder="Escreva suas hipóteses ou ideias aqui..."></textarea>
+</section>
+
+<section>
+<button onclick="alert('Progresso salvo!')">Salvar Progresso</button>
+</section>
+
+<footer>
+  <img src="https://imgur.com/lyEB7H2.png" alt="Logo">
+  <h1>Mystery Detective - Digital</h1>
+</footer>
+
+</body>
+</html>
